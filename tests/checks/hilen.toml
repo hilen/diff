@@ -1,0 +1,5 @@
+[package]
+name = "diff_checks"
+
+[dependencies]
+diff = { path = "../.." }

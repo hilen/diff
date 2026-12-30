@@ -1,0 +1,19 @@
+main {
+    patch = diff.unified("sample", "a\n", "b\n")?
+    if diff.apply("a\n", patch)? != "b\n" {
+        exit(3)
+    }
+    for old in ["" "one" "one\n" "a\nb\nc\n" "ž\nline"] {
+        for fresh in ["" "two" "one\n" "a\nc\n" "ž\nline\n"] {
+            patch = diff.unified("sample", old.clone(), fresh.clone())?
+            if diff.apply(old.clone(), patch)? != fresh {
+                exit(6)
+            }
+        }
+    }
+    diff.apply("bad", diff.unified("sample", "a", "b")?) {
+        Ok(_) exit(7)
+        Err(_) {}
+    }
+    print("diff passed")
+}
