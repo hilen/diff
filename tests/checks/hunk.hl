@@ -1,0 +1,8 @@
+test partial_patch {
+    hunk = diff.PatchHunk { old: 1 new: 1 lines: [
+            diff.PatchLine { kind: "-" text: "old" }
+            diff.PatchLine { kind: "+" text: "new" }
+    ] }
+    expect(hunk.header(-1) == "@@ -1,1 +1,1 @@")
+    expect(hunk.patch("file", 1).ends_with("@@ -1,0 +1,1 @@\n+new\n"))
+}
