@@ -2,4 +2,4 @@
 name = "diff_checks"
 
 [dependencies]
-diff = { path = "../.." }
+diff = "0.1.3"
